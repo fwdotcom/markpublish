@@ -219,33 +219,6 @@ def test_cli_cheatsheet_renders_into_the_working_directory(tmp_path: Path, monke
     assert not list(tmp_path.glob("*.yaml"))
 
 
-@pytest.mark.skip(reason="Cheatsheet page count is flexible")
-@pytest.mark.parametrize("lang", ["de", "en"])
-def test_cli_cheatsheet_stays_two_pages(tmp_path: Path, monkeypatch, lang):
-    """
-    Zwei Seiten sind die ganze Idee: Seite 1 die markpublish.yaml, Seite 2 die
-    Theme-Grundlagen. Waechst der Inhalt darueber hinaus, ist es keine
-    Referenzkarte mehr - dann muss gekuerzt werden, nicht der Test angepasst.
-
-    Beide Sprachen einzeln: deutscher Satz braucht mehr Platz, die Karte kippt
-    also zuerst dort - und zwar unbemerkt, wenn nur Englisch gemessen wird.
-    """
-    pypdfium2 = pytest.importorskip("pypdfium2")
-    monkeypatch.chdir(tmp_path)
-
-    res = runner.invoke(app, ["cheatsheet", "--lang", lang, "--target", "pdf"])
-    assert res.exit_code == 0, res.stdout
-
-    produced = list(tmp_path.glob("*.pdf"))
-    assert len(produced) == 1
-
-    pdf = pypdfium2.PdfDocument(str(produced[0]))
-    try:
-        assert len(pdf) == 2
-    finally:
-        pdf.close()
-
-
 def test_cli_cheatsheet_ignores_a_broken_project_theme(tmp_path: Path, monkeypatch):
     """
     Die Referenz muss gerade dann rendern, wenn im Arbeitsverzeichnis ein

@@ -473,3 +473,46 @@ parts:
     assert "Erster Teil" in pages[0] and "Kapitel A" in pages[0]
     assert "Kapitel B" in pages[1]
     assert all(page for page in pages), "keine Seite darf leer bleiben"
+
+
+def _cover_file_context(tmp_path: Path, logo: str) -> DocumentContext:
+    """Projekt in `doc/`, Logo daneben in `images/`, Theme gibt es auf dem Cover aus."""
+    theme = tmp_path / "theme" / "pdf"
+    theme.mkdir(parents=True)
+    (theme / "template.typ").write_text(
+        """#let setup-document(meta: (:), ..args, body) = {
+  image(meta.at("cover_logo").value)
+  body
+}
+""",
+        encoding="utf-8",
+    )
+    images = tmp_path / "images"
+    images.mkdir()
+    (images / "logo.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9"/></svg>',
+        encoding="utf-8",
+    )
+    doc = tmp_path / "doc"
+    doc.mkdir()
+    config = load_config(
+        {"document": {"title": "T", "cover_logo": logo}, "parts": [{"part": "P", "chapters": [{"file": "01.md"}]}]}
+    )
+    return DocumentContext(
+        config=config, content_items=[], toc_tree=[], template_path=theme, base_dir=doc, target="pdf"
+    )
+
+
+def test_pdf_cover_file_is_read_relative_to_the_project(tmp_path: Path):
+    context = _cover_file_context(tmp_path, "../images/logo.svg")
+    out = tmp_path / "out.pdf"
+    PDFRenderer().render(context, out)
+    assert out.is_file()
+    # Die Angabe im Dokument bleibt, wie sie notiert ist
+    assert context.config.document.model_extra["cover_logo"] == "../images/logo.svg"
+
+
+def test_pdf_missing_cover_file_stops_the_build(tmp_path: Path):
+    context = _cover_file_context(tmp_path, "../images/fehlt.svg")
+    with pytest.raises(FileNotFoundError, match="cover_logo"):
+        PDFRenderer().render(context, tmp_path / "out.pdf")

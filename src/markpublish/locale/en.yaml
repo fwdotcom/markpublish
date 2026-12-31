@@ -65,7 +65,7 @@ cmd.init.help: |
   reference lives in 'markpublish cheatsheet', which stays available after
   the last scaffold file is gone.
 cmd.cheatsheet.help: |
-  Renders the two-page reference for markpublish.yaml and themes.
+  Renders the quick reference for markpublish.yaml and themes.
 
   The source ships inside the package and is rendered on demand, so the
   result always matches the installed version -- and a successful run doubles
@@ -112,7 +112,7 @@ note.init.lang_unavailable: "'init' template is not available in {requested}. Us
 # --- init ---------------------------------------------------------------------
 ok.init.done: "Initialized markpublish project in {path}"
 init.next.build: "Run {command} to generate your first PDF."
-init.next.cheatsheet: "Run {command} for the two-page reference."
+init.next.cheatsheet: "Run {command} for the quick reference."
 
 # --- templates ----------------------------------------------------------------
 table.templates.title: "Available Templates"
@@ -171,6 +171,7 @@ err.config.toc_value: "{key_path} takes {allowed} or a depth as a number (was: {
 err.config.custom_value: "{key_path} must be a simple value (text, number) or a group of further values."
 err.config.custom_key: "{key_path}: names under custom consist only of letters, digits, '_' and '-'."
 err.config.file_ref_missing: "!file \"{src}\": file not found ({path})."
+err.config.cover_file_missing: "document.{key} \"{src}\": file not found ({path})."
 err.config.file_ref_cycle: "!file \"{src}\": circular reference, {path} loads itself through this chain."
 err.config.file_ref_url: "!file \"{src}\": retrieval failed ({reason})."
 err.variable.unknown: "Placeholder {{{{{name}}}}} in {file} has no value. Available are the entries under document (e.g. {{{{author}}}}) and custom.* ."

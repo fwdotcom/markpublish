@@ -36,6 +36,7 @@ Metadaten und globale Layout-Schalter. Pflichtangabe ist allein `title`.
 | `language` | Systemsprache | ISO-Sprachcode für statische Beschriftungen (`de`, `en`) |
 | `custom` | – | Eigene Werte für Platzhalter im Text (`{{custom.a.b}}`), auch verschachtelt |
 | `cover` | `false` | Deckblatt erzeugen |
+| `cover_image`, `cover_logo` | – | Bilddateien fürs Deckblatt, sofern das Theme sie nutzt |
 | `header` / `footer` | `true` | Kopf- und Fußzeilen aktivieren |
 | `document_toc` | `full` | Haupt-Inhaltsverzeichnis: `none`, `full` oder Tiefe als Zahl |
 | `part_toc` | `full` | Vorgabe für Part-Trennseiten: `none`, `full` oder Tiefe |

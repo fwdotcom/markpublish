@@ -9,7 +9,7 @@ The command-line interface is the primary way to interact with markpublish. In a
 | `build` | Compiles the document based on the configuration file. |
 | `init` | Creates a new project with a configuration file and starter chapter. |
 | `manual` | Renders the official user manual from the installed package. |
-| `cheatsheet` | Renders the compact two-page quick reference from the package. |
+| `cheatsheet` | Renders the compact quick reference from the package. |
 | `templates` | Lists all available templates and their origin layers. |
 | `export-template` | Exports the default theme into the project for customization. |
 | `labels` | Shows all resolved text labels and their origin layer in the i18n cascade. |
@@ -116,7 +116,7 @@ markpublish packages its complete documentation directly within the software. Bo
 
 * `markpublish manual`: Renders this comprehensive user manual.
 
-* `markpublish cheatsheet`: Renders a compact two-page reference.
+* `markpublish cheatsheet`: Renders a compact quick reference.
 
 ```bash
 markpublish manual [OPTIONS]

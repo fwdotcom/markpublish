@@ -8,11 +8,12 @@ import shutil
 import tempfile
 import warnings
 from pathlib import Path
-from typing import Any, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import typst
 
 from markpublish.i18n import (
+    MetadataEntry,
     UndefinedLabelError,
     UndefinedMetadataError,
     build_document_metadata,
@@ -32,6 +33,9 @@ from markpublish.templates.contract import (
     parse_theme_contract,
 )
 from markpublish.ui import t
+
+#: Freie Dokumentangaben, die eine Bilddatei des Projekts nennen.
+COVER_FILE_KEYS = ("cover_image", "cover_logo")
 
 
 def _anchor(slug: Optional[str]) -> str:
@@ -185,6 +189,7 @@ class PDFRenderer(BaseRenderer):
         # Wege zur selben Angabe koennen auseinanderlaufen, und jedes neue Feld
         # muesste sonst wieder entscheiden, ob es auch einen Parameter bekommt.
         meta_entries = build_document_metadata(doc, labels)
+        self._copy_cover_files(meta_entries, context.base_dir, build_dir)
         metadata_lines: List[str] = []
         for k, entry in meta_entries.items():
             k_clean = typst_string(str(k).replace("-", "_"))
@@ -299,6 +304,27 @@ class PDFRenderer(BaseRenderer):
                 parts.append(ch_typst)
 
         return "\n".join(parts)
+
+    @staticmethod
+    def _copy_cover_files(meta_entries: Dict[str, MetadataEntry], base_dir: Path, build_dir: Path) -> None:
+        """
+        Legt Cover-Dateien des Projekts ins Build-Verzeichnis und ersetzt die
+        Angabe durch den Pfad dort. Typst liest nur unterhalb dieses
+        Verzeichnisses. Pfade gelten relativ zur markpublish.yaml.
+        """
+        for key in COVER_FILE_KEYS:
+            entry = meta_entries.get(key)
+            if entry is None or not entry.value:
+                continue
+            source = (Path(base_dir) / str(entry.value)).resolve()
+            if not source.is_file():
+                raise FileNotFoundError(
+                    t("err.config.cover_file_missing", key=key, src=entry.value, path=source)
+                )
+            target = build_dir / "cover_files" / f"{key}{source.suffix}"
+            target.parent.mkdir(exist_ok=True)
+            shutil.copy2(source, target)
+            entry.value = target.relative_to(build_dir).as_posix()
 
     @staticmethod
     def _collect_link_targets(context: DocumentContext) -> Set[str]:

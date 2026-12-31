@@ -36,6 +36,7 @@ Metadata and global layout toggles. Only `title` is required.
 | `language` | system language | ISO code for static labels (`de`, `en`) |
 | `custom` | – | Own values for placeholders in the text (`{{custom.a.b}}`), may be nested |
 | `cover` | `false` | Generate a cover page |
+| `cover_image`, `cover_logo` | – | Image files for the cover page, if the theme uses them |
 | `header` / `footer` | `true` | Running headers and footers |
 | `document_toc` | `full` | Main table of contents: `none`, `full` or a depth |
 | `part_toc` | `full` | Default for part divider pages: `none`, `full` or a depth |

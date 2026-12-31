@@ -89,6 +89,17 @@ Welche Felder auf dem Deckblatt erscheinen, bestimmt im Theme die Funktion `cove
 
 Wer `abteilung:` oder `kunde:` auf dem Deckblatt haben möchte, exportiert das Theme (siehe unten) und ergänzt dort eine Zeile. Die zugehörige Beschriftung stammt aus der `i18n.yaml` des Projekts.
 
+### Bilder für das Deckblatt (`cover_image`, `cover_logo`)
+
+Nennt das Dokument unter `cover_image` oder `cover_logo` eine Bilddatei, legt markpublish sie beim Bauen neben das Theme. Im Theme steht der Wert dann als fertiger Pfad bereit, relativ zur `template.typ`:
+
+```typst
+let logo = meta.at("cover_logo", default: (value: none)).value
+if logo != none { image(logo, width: 36mm) }
+```
+
+Das Standard-Theme `default` nutzt beide Angaben nicht; wer sie dort haben möchte, exportiert das Theme und ergänzt sie. Beide sind optional, deshalb gehört der Fallback dazu. Andere freie Felder erreichen das Theme nur als Text; einen Pfad darin kann es nicht laden.
+
 ### Typisierte Metadatenwerte
 
 Metadaten behalten ihren YAML-Typ auf dem Weg zu Typst bei:

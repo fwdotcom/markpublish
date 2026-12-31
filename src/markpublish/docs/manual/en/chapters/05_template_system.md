@@ -89,6 +89,17 @@ Which fields appear on the cover page is determined inside the theme by the `cov
 
 To display `department:` or `client:` on the cover page, export the theme (see below) and add a line to `cover-fields`. The accompanying label is looked up in the project's `i18n.yaml`.
 
+### Images for the Cover Page (`cover_image`, `cover_logo`)
+
+If the document names an image file under `cover_image` or `cover_logo`, markpublish places it next to the theme when building. Inside the theme, the value is a ready-to-use path relative to `template.typ`:
+
+```typst
+let logo = meta.at("cover_logo", default: (value: none)).value
+if logo != none { image(logo, width: 36mm) }
+```
+
+The standard theme `default` uses neither key; to show them there, export the theme and add them. Both are optional, so keep the fallback. Other custom fields reach the theme as text only; it cannot load a path given there.
+
 ### Typed Metadata Values
 
 Metadata preserves its native YAML data type on its way to Typst:

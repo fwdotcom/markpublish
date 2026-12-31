@@ -21,6 +21,8 @@ The `document:` section defines global metadata, layout switches, table of conte
 | `language` | String | *(System language)* | ISO language code (e.g., `"en"` or `"de"`). Governs hyphenation and UI strings. |
 | `custom` | Mapping | `{}` | Own values for placeholders in the text (`{{custom.a.b}}`), may be nested. See [](#data-in-the-text). Single values or groups can be loaded with `!file`. |
 | `cover` | Boolean | `false` | Controls whether a styled cover page is generated. |
+| `cover_image` | Path | – | Image for the cover page, relative to `markpublish.yaml`. Only takes effect if the theme uses it; the standard theme `default` does not. |
+| `cover_logo` | Path | – | Logo for the cover page, relative to `markpublish.yaml`. Only takes effect if the theme uses it; the standard theme `default` does not. |
 | `header` | Boolean | `true` | Enables or disables running headers throughout the document. |
 | `footer` | Boolean | `true` | Enables or disables running footers (including page numbering). |
 | `document_toc` | Scope | `"full"` | Depth for the main table of contents (`"none"`, `"full"`, or integer $\ge 1$). |

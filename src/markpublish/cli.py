@@ -703,7 +703,7 @@ def cheatsheet_cmd(
     ),
 ):
     """
-    Renders the two-page reference for markpublish.yaml and themes.
+    Renders the quick reference for markpublish.yaml and themes.
 
     The source ships inside the package and is rendered on demand, so the
     result always matches the installed version -- and a successful run doubles

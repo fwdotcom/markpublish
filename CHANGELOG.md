@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.5.0] - 2026-12-31
+
+### Added
+- **Cover files from the project (PDF)**: `cover_image` and `cover_logo` under `document:` are paths relative to `markpublish.yaml`; the files are handed to the theme. The `default` theme does not use them. A missing file stops the build.
+
+### Changed
+- **Quick reference**: help texts and manual no longer call it a two-page reference.
+
+---
+
 ## [2.4.1] - 2026-10-13
 
 ### Added

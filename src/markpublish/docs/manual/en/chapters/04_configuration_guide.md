@@ -86,6 +86,8 @@ The metadata block on the cover page only displays fields that the active theme 
 > [!NOTE] Why not automatically?
 > If every arbitrary field landed unprompted on the cover page, so would every typo: `departmnet: "Controlling"` would create an unwanted line on the title page. Controlling the title page layout remains the theme's responsibility.
 
+Two fields name image files: **`cover_image`** and **`cover_logo`**. Their paths are relative to `markpublish.yaml`; markpublish passes the files on to the theme when building. Whether and where they appear is up to the theme – the standard theme `default` does not use them. A missing file aborts the build.
+
 Three essential things to keep in mind:
 
 * **Unused fields are reported by `markpublish labels`.** Any field not referenced by a theme appears with the status *unused* and is listed in the summary at the bottom – this is exactly where mistyped keys stand out. Checking `labels` before your first build saves time.

@@ -9,7 +9,7 @@ Die Kommandozeile ist die primäre Schnittstelle zur Arbeit mit markpublish. Neb
 | `build` | Kompiliert das Dokument auf Basis der Konfigurationsdatei. |
 | `init` | Erstellt ein neues Projekt mit Konfigurationsdatei und Beispielkapitel. |
 | `manual` | Rendert das offizielle Benutzerhandbuch aus dem installierten Paket. |
-| `cheatsheet` | Rendert die kompakte zweiseitige Kurzreferenz aus dem Paket. |
+| `cheatsheet` | Rendert die kompakte Kurzreferenz aus dem Paket. |
 | `templates` | Listet alle verfügbaren Templates und deren Herkunftsebenen auf. |
 | `export-template` | Exportiert das Standard-Theme zur individuellen Anpassung in das Projekt. |
 | `labels` | Zeigt alle aufgelösten Textbeschriftungen und deren Herkunftsebene (i18n) an. |

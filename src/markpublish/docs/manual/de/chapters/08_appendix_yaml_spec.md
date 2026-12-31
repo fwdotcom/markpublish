@@ -21,6 +21,8 @@ Die Sektion `document:` legt globale Metadaten, Layoutschalter, Verzeichnisvorga
 | `language` | String | *(Systemsprache)* | ISO-Sprachcode (z. B. `"de"` oder `"en"`). Steuert Silbentrennung und UI-Texte. |
 | `custom` | Mapping | `{}` | Eigene Werte für Platzhalter im Text (`{{custom.a.b}}`), auch verschachtelt. Siehe [](#daten-im-text). Einzelne Werte oder Gruppen lassen sich mit `!file` nachladen. |
 | `cover` | Boolean | `false` | Steuert, ob eine gestaltete Deckblattseite erzeugt wird. Ohne Angabe beginnt das Dokument mit dem ersten Inhalt. |
+| `cover_image` | Pfad | – | Bild für das Deckblatt, relativ zur `markpublish.yaml`. Wirkt nur, wenn das Theme es verwendet; das Standard-Theme `default` nutzt es nicht. |
+| `cover_logo` | Pfad | – | Logo für das Deckblatt, relativ zur `markpublish.yaml`. Wirkt nur, wenn das Theme es verwendet; das Standard-Theme `default` nutzt es nicht. |
 | `header` | Boolean | `true` | Aktiviert oder deaktiviert die laufende Kopfzeile im Dokument. |
 | `footer` | Boolean | `true` | Aktiviert oder deaktiviert die laufende Fußzeile (inkl. Seitennummerierung). |
 | `document_toc` | Scope | `"full"` | Tiefe des Haupt-Inhaltsverzeichnisses (`"none"`, `"full"` oder Zahl $\ge 1$). |

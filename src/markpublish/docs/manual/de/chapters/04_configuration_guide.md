@@ -86,6 +86,8 @@ Das Metadatenraster des Deckblatts zeigt ausschließlich die Angaben, die das ve
 > [!NOTE] Warum nicht automatisch?
 > Würde jedes freie Feld ungefragt auf dem Deckblatt landen, stünde dort auch jeder Tippfehler: Aus `abteilnug: "Controlling"` würde eine zusätzliche Zeile, die niemand angeordnet hat. So bleibt das Titelblatt die Entscheidung des Themes.
 
+Zwei Felder nennen Bilddateien: **`cover_image`** und **`cover_logo`**. Ihre Pfade gelten relativ zur `markpublish.yaml`; markpublish gibt die Dateien beim Bauen an das Theme weiter. Ob und wo sie erscheinen, entscheidet das Theme – das Standard-Theme `default` nutzt sie nicht. Eine fehlende Datei bricht den Build ab.
+
 Drei Dinge sind dabei zu wissen:
 
 * **Ungenutzte Felder meldet `markpublish labels`.** Ein Feld, das kein Theme abholt, erscheint dort mit dem Befund *ungenutzt* und am Fuß der Ausgabe noch einmal gesammelt – genau hier fällt auch ein vertippter Schlüssel auf. Ein Blick dorthin vor dem ersten Bauen erspart die Suche.
